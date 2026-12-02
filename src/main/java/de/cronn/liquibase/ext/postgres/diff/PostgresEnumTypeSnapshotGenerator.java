@@ -14,6 +14,13 @@ import liquibase.structure.DatabaseObject;
 import liquibase.structure.core.Schema;
 import org.intellij.lang.annotations.Language;
 
+/**
+ * Snapshots all enum types of a schema with their values. Values are stored in sorted order, not in
+ * the declared sort order of the enum, so that differences are only reported for added or removed
+ * values.
+ *
+ * <p>Requires a JDBC connection; other connections are silently skipped.
+ */
 @SuppressWarnings("unchecked")
 public class PostgresEnumTypeSnapshotGenerator extends JdbcSnapshotGenerator {
 
@@ -28,6 +35,10 @@ public class PostgresEnumTypeSnapshotGenerator extends JdbcSnapshotGenerator {
       order by t.typname\
       """;
 
+  /**
+   * Registers the generator for {@link PostgresEnumType}, which is snapshotted as part of a {@link
+   * Schema}.
+   */
   @SuppressWarnings("rawtypes")
   public PostgresEnumTypeSnapshotGenerator() {
     super(PostgresEnumType.class, new Class[] {Schema.class});

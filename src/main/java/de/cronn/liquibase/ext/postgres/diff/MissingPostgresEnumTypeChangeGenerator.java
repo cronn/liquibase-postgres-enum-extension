@@ -9,8 +9,15 @@ import liquibase.diff.output.changelog.ChangeGeneratorChain;
 import liquibase.diff.output.changelog.MissingObjectChangeGenerator;
 import liquibase.structure.DatabaseObject;
 
+/**
+ * Generates a {@link CreatePostgresEnumTypeChange} for an enum type that exists only in the
+ * reference database.
+ */
 public class MissingPostgresEnumTypeChangeGenerator extends AbstractPostgresEnumTypeChangeGenerator
     implements MissingObjectChangeGenerator {
+
+  /** Creates the generator; Liquibase instantiates it through the service loader. */
+  public MissingPostgresEnumTypeChangeGenerator() {}
 
   @Override
   public Change[] fixMissing(
