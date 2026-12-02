@@ -121,6 +121,16 @@ tasks.jacocoTestReport {
     dependsOn(tasks.test)
 }
 
+tasks.javadoc {
+    (options as StandardJavadocDocletOptions).apply {
+        addBooleanOption("Xdoclint:all", true)
+        // Fail the build on any Javadoc warning, e.g. a missing comment.
+        addBooleanOption("Werror", true)
+
+        links("https://docs.oracle.com/en/java/javase/21/docs/api/")
+    }
+}
+
 val sourcesJar =
     tasks.register<Jar>("sourcesJar") {
         archiveClassifier = "sources"
