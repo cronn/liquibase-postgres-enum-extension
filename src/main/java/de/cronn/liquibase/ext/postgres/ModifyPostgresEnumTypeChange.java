@@ -17,6 +17,21 @@ import liquibase.statement.SqlStatement;
 import liquibase.statement.core.RawParameterizedSqlStatement;
 import org.intellij.lang.annotations.Language;
 
+/**
+ * Replaces the values of an existing Postgres enum type, including removing and reordering values.
+ *
+ * <p>The type is renamed, re-created with the new values, and every column of a regular table in
+ * the default schema that uses it is converted via {@code text}. Afterwards the old type is
+ * dropped. The conversion fails if a column still contains a value that is not part of the new
+ * values.
+ *
+ * <p>The affected columns are looked up while the statements are generated, so the result depends
+ * on the current database state. Names are inserted into the SQL verbatim and are not escaped.
+ *
+ * {@snippet lang="xml" :
+ * <ext:modifyPostgresEnumType name="color" newValues="CYAN, MAGENTA, YELLOW, KEY"/>
+ * }
+ */
 @DatabaseChange(
     name = "modifyPostgresEnumType",
     description = "Modifies the values of an existing Postgres enum type",
@@ -39,8 +54,18 @@ public class ModifyPostgresEnumTypeChange extends AbstractPostgresEnumChange {
   private String name;
   private List<String> newValues = new ArrayList<>();
 
+  /**
+   * Creates an empty change, e.g. for the Liquibase changelog parser. {@link #setName} and {@link
+   * #setNewValues} must be called before the change is valid.
+   */
   public ModifyPostgresEnumTypeChange() {}
 
+  /**
+   * Creates a change that is ready to be applied.
+   *
+   * @param name the name of the existing enum type
+   * @param newValues the complete list of values the type has afterwards
+   */
   public ModifyPostgresEnumTypeChange(String name, List<String> newValues) {
     this.name = name;
     this.newValues = newValues;
@@ -54,15 +79,22 @@ public class ModifyPostgresEnumTypeChange extends AbstractPostgresEnumChange {
     return validationErrors;
   }
 
+  /** {@return the name of the enum type to modify, {@code null} if not set} */
   @DatabaseChangeProperty(description = "The name of the enum type", exampleValue = "color")
   public String getName() {
     return name;
   }
 
+  /**
+   * Sets the name of the enum type to modify.
+   *
+   * @param name the name of the enum type to modify
+   */
   public void setName(String name) {
     this.name = name;
   }
 
+  /** {@return the new values as a comma-separated string} */
   @DatabaseChangeProperty(
       description = "The comma-separated list of new values of the enum type",
       exampleValue = "red, green, blue")
@@ -70,6 +102,12 @@ public class ModifyPostgresEnumTypeChange extends AbstractPostgresEnumChange {
     return String.join(", ", newValues);
   }
 
+  /**
+   * Sets the values that replace the current ones, as a comma-separated string.
+   *
+   * @param newValues comma-separated values that replace the current ones; whitespace around each
+   *     value is ignored
+   */
   public void setNewValues(String newValues) {
     this.newValues = splitListOfValues(newValues);
   }

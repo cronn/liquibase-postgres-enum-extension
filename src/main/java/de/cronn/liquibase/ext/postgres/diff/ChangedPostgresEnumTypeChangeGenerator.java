@@ -12,8 +12,17 @@ import liquibase.diff.output.changelog.ChangeGeneratorChain;
 import liquibase.diff.output.changelog.ChangedObjectChangeGenerator;
 import liquibase.structure.DatabaseObject;
 
+/**
+ * Generates the change for an enum type whose values differ between the reference and the compared
+ * database. If values were removed, the whole type is replaced with {@link
+ * ModifyPostgresEnumTypeChange}; otherwise the new values are appended with {@link
+ * AddPostgresEnumValuesChange}.
+ */
 public class ChangedPostgresEnumTypeChangeGenerator extends AbstractPostgresEnumTypeChangeGenerator
     implements ChangedObjectChangeGenerator {
+
+  /** Creates the generator; Liquibase instantiates it through the service loader. */
+  public ChangedPostgresEnumTypeChangeGenerator() {}
 
   @Override
   public Change[] fixChanged(
