@@ -21,7 +21,6 @@ plugins {
     id("jacoco")
     id("maven-publish")
     id("signing")
-    id("org.jreleaser") version "latest.release"
     id("com.diffplug.spotless") version "latest.release"
     id("de.cronn.validation-files") version "latest.release"
 }
@@ -191,33 +190,9 @@ publishing {
             }
         }
     }
-    repositories {
-        maven {
-            name = "staging"
-            url = uri(layout.buildDirectory.dir("staging-deploy"))
-        }
-    }
 }
 
 signing {
     useGpgCmd()
     sign(publishing.publications["mavenJava"])
-}
-
-jreleaser {
-    signing {
-        active = org.jreleaser.model.Active.NEVER
-    }
-    deploy {
-        maven {
-            mavenCentral {
-                create("sonatype") {
-                    active = org.jreleaser.model.Active.RELEASE
-                    sign = false
-                    url = "https://central.sonatype.com/api/v1/publisher"
-                    stagingRepository("build/staging-deploy")
-                }
-            }
-        }
-    }
 }
