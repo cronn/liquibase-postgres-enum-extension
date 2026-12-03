@@ -19,7 +19,7 @@ Add the following Maven **runtime** dependency to your project:
 <dependency>
     <groupId>de.cronn</groupId>
     <artifactId>liquibase-postgres-enum-extension</artifactId>
-    <version>2.0</version>
+    <version>2.1</version>
     <scope>runtime</scope>
 </dependency>
 ```
