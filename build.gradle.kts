@@ -26,7 +26,7 @@ plugins {
 }
 
 group = "de.cronn"
-version = "2.1"
+version = "2.2-SNAPSHOT"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_21
